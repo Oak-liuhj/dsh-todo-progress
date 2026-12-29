@@ -24,17 +24,21 @@ assert.equal(pkg.bugs.url, repo + '/issues');
 assert.ok(pkg.keywords.includes('dsh-plugin'));
 assert.equal(pkg.dsh.client.platform, 'web');
 assert.equal(pkg.dsh.manifestVersion, 1);
-// 安装范围由显式策略决定；历史实测版本独立记录，使用与 DSH 相同的预发布判定。
+// 不按宿主版本限制安装；历史实测版本仅作证据，不参与安装判定。
 const compatibility = JSON.parse(await readFile(await localFile('compatibility/policy.json'), 'utf8'));
-assert.equal(compatibility.schemaVersion, 1);
-assert.equal(typeof compatibility.supportedRuntimeRange, 'string');
-assert.ok(semver.validRange(compatibility.supportedRuntimeRange), 'Invalid DSH range');
-assert.equal(pkg.engines.dsh, compatibility.supportedRuntimeRange);
+assert.equal(compatibility.schemaVersion, 2);
+assert.equal(compatibility.hostVersionRestriction, false);
+assert.equal(Object.hasOwn(compatibility, 'supportedRuntimeRange'), false);
+assert.equal(Object.hasOwn(pkg.engines ?? {}, 'dsh'), false, 'Do not constrain engines.dsh');
+assert.equal(Object.hasOwn(pkg.dsBot ?? {}, 'min'), false, 'Do not constrain the desktop shell version');
+for (const name of Object.keys(pkg.peerDependencies ?? {})) {
+    assert.ok(name !== '@deepseek-ai/dsh' && !name.startsWith('@deepseek-ai/dsh-'), `Do not constrain DSH peer ${name}`);
+}
+assert.ok(Array.isArray(compatibility.verifiedRuntimeVersions));
 assert.ok(compatibility.verifiedRuntimeVersions.includes(pkg.dsh.verifiedDsh));
 assert.equal(new Set(compatibility.verifiedRuntimeVersions).size, compatibility.verifiedRuntimeVersions.length);
 for (const version of compatibility.verifiedRuntimeVersions) {
     assert.ok(semver.valid(version), 'Invalid verified host version');
-    assert.ok(semver.satisfies(version, pkg.engines.dsh, {includePrerelease: true}), `Verified host ${version} must be in engines.dsh`);
 }
 assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'Runtime dependencies should remain empty');
 assert.equal(pkg.scripts.prepare, undefined, 'GitHub installs use the checked-in client without an install-time build');
