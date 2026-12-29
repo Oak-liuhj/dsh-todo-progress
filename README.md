@@ -6,7 +6,7 @@
 
 > 多步任务里模型会调用 todo_write 写入待办清单，这里将实时出现进度
 
-当前版本 **1.2.4（待发布）** · **不限制宿主版本** · 历史实测 DSH **0.2.2-rc.1** · 无第三方运行时依赖 · 任务界面为中文
+当前版本 **1.2.4** · **不限制宿主版本** · 历史实测 DSH **0.2.2-rc.1** · 无第三方运行时依赖 · 任务界面为中文
 
 [安装](#安装) · [快速上手](#快速上手) · [常见问题](#常见问题) · [English overview](docs/DETAIL.md) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/Oak-liuhj/dsh-todo-progress/issues)
 
@@ -41,7 +41,7 @@ Web 与桌面客户端使用同一套会话界面和任务入口。
 
 ### 按包名安装
 
-**1.2.4 起不指定宿主版本。** 当前为待发布版本，npm 与市场安装指引在发布后生效；本地验证请使用下方 tgz 安装方式。插件不声明 `engines.dsh`、DSH peer 版本要求或旧桌面壳最低版本，宿主升级不再因插件的版本范围声明而被拦截。安装时可填写 `dsh-todo-progress@1.2.4`，或执行 `dsh plugin --profile desktop add dsh-todo-progress@1.2.4 --ignore-scripts --registry=https://registry.npmjs.org/`；Web 请将 profile 改为 `web`。无需启用宿主版本豁免。
+**1.2.4 起不指定宿主版本。** 插件不声明 `engines.dsh`、DSH peer 版本要求或旧桌面壳最低版本，宿主升级不再因插件的版本范围声明而被拦截。安装时可填写 `dsh-todo-progress@1.2.4`，或执行 `dsh plugin --profile desktop add dsh-todo-progress@1.2.4 --ignore-scripts --registry=https://registry.npmjs.org/`；Web 请将 profile 改为 `web`。无需启用宿主版本豁免。
 
 已发布 [npm 公共包 `dsh-todo-progress`](https://www.npmjs.com/package/dsh-todo-progress)。在 DSH 的添加插件入口填写 **`dsh-todo-progress`**；也可按实际 profile 选择一条命令：
 
